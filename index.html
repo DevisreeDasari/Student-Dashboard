@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="28" height="28" focusable="false" aria-hidden="true">
+              <path d="M32 33c8.3 0 15-6.7 15-15S40.3 3 32 3 17 9.7 17 18s6.7 15 15 15Zm0-6c-5 0-9-4-9-9s4-9 9-9 9 4 9 9-4 9-9 9Z" />
+              <path d="M55 61H9a3 3 0 0 1-3-3c0-13.8 11.2-25 25-25h2c13.8 0 25 11.2 25 25a3 3 0 0 1-3 3Zm-42-6h38c-1.5-9.2-9.5-16-19-16h-2c-9.5 0-17.5 6.8-19 16Z" />
+              <path d="M16.5 41.5c3.2 0 6-2.6 6-6 0-.7-.1-1.4-.3-2.1 2.6-.9 6-1.4 9.8-1.4s7.2.5 9.8 1.4c-.2.7-.3 1.4-.3 2.1 0 3.4 2.8 6 6 6 1.1 0 2.1-.2 3-.7 1.6 2.1 2.8 4.5 3.4 7.2H11.1c.6-2.7 1.8-5.1 3.4-7.2.9.5 1.9.7 2 0Z" opacity=".0" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand__title">Student Registration</h1>
+            <p class="brand__subtitle">Dashboard • Validate • Manage • Win</p>
+          </div>
+        </div>
+
+        <div class="topbar__actions">
+          <button id="themeToggle" class="chip" type="button" aria-label="Toggle theme">
+            <span class="chip__dot" aria-hidden="true"></span>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel" aria-label="Registration form">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title" id="formTitle">Register Student</h2>
+              <p class="panel__hint">Fields marked with <b>*</b> are required.</p>
+            </div>
+            <div class="pill" id="modePill">Create</div>
+          </div>
+
+          <form id="studentForm" class="form" novalidate>
+            <input type="hidden" id="editingId" value="" />
+
+            <div class="field">
+              <label class="label" for="fullName">Full Name *</label>
+              <input id="fullName" class="input" type="text" placeholder="e.g. Aanya Sharma" autocomplete="name" />
+              <div class="error" id="fullNameError" role="alert"></div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="email">Email *</label>
+              <input id="email" class="input" type="email" placeholder="e.g. aanya@gmail.com" autocomplete="email" />
+              <div class="error" id="emailError" role="alert"></div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label class="label" for="phone">Phone *</label>
+                <input id="phone" class="input" type="tel" placeholder="10-digit number" autocomplete="tel" inputmode="numeric" />
+                <div class="error" id="phoneError" role="alert"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="age">Age *</label>
+                <input id="age" class="input" type="number" min="5" max="100" placeholder="e.g. 18" />
+                <div class="error" id="ageError" role="alert"></div>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label class="label" for="course">Course *</label>
+                <select id="course" class="input">
+                  <option value="">Select course</option>
+                  <option value="BCA">BCA</option>
+                  <option value="BSc">BSc</option>
+                  <option value="BTech">BTech</option>
+                  <option value="BA">BA</option>
+                  <option value="BCom">BCom</option>
+                </select>
+                <div class="error" id="courseError" role="alert"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="year">Year *</label>
+                <select id="year" class="input">
+                  <option value="">Select year</option>
+                  <option value="1">1st</option>
+                  <option value="2">2nd</option>
+                  <option value="3">3rd</option>
+                  <option value="4">4th</option>
+                </select>
+                <div class="error" id="yearError" role="alert"></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">Gender *</div>
+              <div class="radios" role="radiogroup" aria-label="Gender">
+                <label class="radio"><input type="radio" name="gender" value="Female" /> <span>Female</span></label>
+                <label class="radio"><input type="radio" name="gender" value="Male" /> <span>Male</span></label>
+                <label class="radio"><input type="radio" name="gender" value="Other" /> <span>Other</span></label>
+              </div>
+              <div class="error" id="genderError" role="alert"></div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn--primary" id="submitBtn" type="submit">Add Student</button>
+              <button class="btn" id="resetBtn" type="button">Reset</button>
+            </div>
+
+            <div class="miniHelp">
+              <div class="miniHelp__k">Tip</div>
+              <div class="miniHelp__v">Use search to filter records instantly. Data is saved in your browser.</div>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-label="Student records">
+          <div class="panel__head panel__head--row">
+            <div>
+              <h2 class="panel__title">Student Records</h2>
+              <p class="panel__hint">Edit or delete any entry. Fully responsive.</p>
+            </div>
+
+            <div class="toolbar">
+              <input id="search" class="input input--sm" type="search" placeholder="Search name/email/phone..." />
+              <button id="clearAllBtn" class="btn btn--danger" type="button">Clear All</button>
+            </div>
+          </div>
+
+          <div class="stats" id="stats" aria-label="Stats"></div>
+
+          <div class="tableWrap" role="region" aria-label="Student table">
+            <table class="table" id="studentTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Age</th>
+                  <th>Course</th>
+                  <th>Year</th>
+                  <th>Gender</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="cards" id="studentCards" aria-label="Student cards"></div>
+
+          <div class="empty" id="emptyState" hidden>
+            <div class="empty__title">No students yet</div>
+            <div class="empty__text">Add a student using the form to see records here.</div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>HTML • CSS • JavaScript</span>
+        <span class="sep">|</span>
+        <span>LocalStorage enabled</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <div class="modal" id="confirmModal" aria-hidden="true">
+      <div class="modal__backdrop" data-modal-close="true"></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+        <div class="modal__glow" aria-hidden="true"></div>
+        <div class="modal__head">
+          <div>
+            <div class="modal__title" id="confirmTitle">Confirm</div>
+            <div class="modal__message" id="confirmMessage">Are you sure?</div>
+          </div>
+          <button class="iconBtn" type="button" id="confirmClose" aria-label="Close" data-modal-close="true">✕</button>
+        </div>
+        <div class="modal__actions">
+          <button class="btn" type="button" id="confirmCancel">Cancel</button>
+          <button class="btn btn--danger" type="button" id="confirmOk">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
